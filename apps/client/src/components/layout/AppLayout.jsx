@@ -12,7 +12,7 @@ function AppLayout(){
     const {user, logout} = useAuth();
     const nav = navFor(user?.role);
     const cols = nav.items.length +1
-    console.log(`[DEKBUG NAV] ${cols}`)
+    
 
     return(
         <div className="min-h-screen bg-canvas flex">
@@ -62,7 +62,7 @@ function AppLayout(){
                     </button>
                 </div>
             </nav>
-
+           
             <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-line-soft bg-surface sm:hidden ">
 
                 <div className={`grid grid-cols-${cols} gap-1 py-2 px-2 place-items-center`}>
@@ -79,14 +79,15 @@ function AppLayout(){
                                         : `${navBase} text-ink-muted font-medium hover:bg-canvas hover:text-brand-900`
                                 }
                             >
-                                {ICONS[item.icon]}
+                                <div className="flex flex-col gap-1 items-center">
+                                    {ICONS[item.icon]}
+                                    
+                                </div>
                                 
                             </NavLink>
                         )
                     })}
                     
-                    
-
                     <button type="button" title="se deconnecter" area-label="se deconnecter" className="size-9 grid place-items-center rounded-lg text-ink-muted hover:bg-canvas hover:text-ink transition-colors" onClick={logout}>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9"
                             strokeLinecap="round" strokeLinejoin="round"

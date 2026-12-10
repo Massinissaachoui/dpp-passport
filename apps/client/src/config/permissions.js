@@ -2,7 +2,7 @@ export const PERMISSIONS = {
     ADMIN:      ['passport:update', 'passport:changeStatus'],
     TECHNICIAN: ['event:create'],
     RECYCLER:   ['event:create'],
-    AUDITOR:    [],
+    AUDITOR:    ['screen:print'],
     CONSUMER:   [],
 }
 

@@ -77,7 +77,7 @@ function AuditorMain(){
                     </label>
                     </form>
 
-                    <Link to={"/passeports/nouveau"} className=" whitespace-nowrap inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg bg-brand-700 text-surface text-sm font-semibold hover:bg-brand-900 transition-colors">
+                    <button className=" whitespace-nowrap inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg bg-brand-700 text-surface text-sm font-semibold hover:bg-brand-900 transition-colors" onClick={()=> window.print()}>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
                             strokeLinecap="round" strokeLinejoin="round"
                             aria-hidden="true" className="size-4 shrink-0">
@@ -86,7 +86,7 @@ function AuditorMain(){
                             <path d="M12 15V3" />
                         </svg>
                         Exporter
-                    </Link>
+                    </button>
                 </div>
             </header>
 

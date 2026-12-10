@@ -121,6 +121,16 @@ function PassportDetail(){
                         Modifier
                         </Link> }
                         {can(user.role, 'event:create') &&  <button className={`${btnBase} px-3.5 border border-line text-surface font-semibold bg-brand-700 hover:bg-brand-900`} onClick={openEventDialog}>Ajouter un évenement</button>}
+                        {can(user.role, 'screen:print') && <button className=" whitespace-nowrap inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg bg-brand-700 text-surface text-sm font-semibold hover:bg-brand-900 transition-colors" onClick={()=> window.print()}>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
+                            strokeLinecap="round" strokeLinejoin="round"
+                            aria-hidden="true" className="size-4 shrink-0">
+                            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                            <path d="M7 10l5 5 5-5" />
+                            <path d="M12 15V3" />
+                        </svg>
+                        Exporter
+                    </button>}
                     </div>
                 </div>
 
