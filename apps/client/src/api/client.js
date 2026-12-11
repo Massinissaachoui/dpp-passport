@@ -36,7 +36,7 @@ api.interceptors.response.use(null, async(error)=>{
     if(error.config._retry){
         return Promise.reject(error);
     }
-    if(error.config.url === "/auth/refresh"){
+    if(error.config.url === "/auth/refresh" || error.config.url === "/auth/logout"){
         if(error.response?.status === 401) await onSessionExpired(); //deconnexion
         return Promise.reject(error);
     }
