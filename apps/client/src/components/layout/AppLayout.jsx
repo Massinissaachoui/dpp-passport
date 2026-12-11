@@ -65,7 +65,7 @@ function AppLayout(){
            
             <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-line-soft bg-surface sm:hidden ">
 
-                <div className={`grid grid-cols-${cols} gap-1 py-2 px-2 place-items-center`}>
+                <div className={`flex justify-around gap-1 py-2 px-2 place-items-center`}>
 
                     
                     {nav.items.map(item =>{
