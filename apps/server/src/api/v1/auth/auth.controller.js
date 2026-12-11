@@ -8,7 +8,7 @@ export async function login(req, res, next){
     .cookie("refreshToken", refreshToken,{
         httpOnly: true,
         secure: process.env.NODE_ENV ==="production",
-        sameSite: "strict",
+        sameSite: process.env.NODE_ENV ==="production" ? 'none' : 'lax',
         path: "/api/v1/auth",
         ...(resfreshMaxAge && {maxAge: resfreshMaxAge})
     })
