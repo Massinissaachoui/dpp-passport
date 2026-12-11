@@ -32,7 +32,7 @@ export async function refresh(req, res, next){
     .cookie("refreshToken", refreshToken,{
         httpOnly: true,
         secure: process.env.NODE_ENV ==="production",
-        sameSite: "strict",
+        sameSite: process.env.NODE_ENV ==="production" ? 'none' : 'lax',
         path: "/api/v1/auth",
         ...(resfreshMaxAge && {maxAge: resfreshMaxAge})
     })
@@ -45,7 +45,7 @@ export async function refresh(req, res, next){
 export async function logout(req, res, next){
     await authService.logout(req.user.id, req.cookies?.refreshToken, req.ip);
     res.status(204).clearCookie("refreshToken", {
-        sameSite: "strict",
+        sameSite: process.env.NODE_ENV ==="production" ? 'none' : 'lax',
         httpOnly: true, 
         path: "/api/v1/auth",
         secure: process.env.NODE_ENV === "production"
