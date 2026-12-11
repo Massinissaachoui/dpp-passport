@@ -38,6 +38,13 @@ function RegisterPage(){
     }
     return(
        <div className="min-h-screen flex flex-wrap bg-canvas">
+            <header className="bg-transparent px-4 sm:hidden flex justify-center">
+                <Link to={"/"} className="flex items-center font-semibold text-base gap-3 px-2 pt-7">
+                    <Logo/>
+                    <span>Passeport Batterie</span>
+                </Link>
+            </header>
+
             <aside className="flex-1 min-w-80 flex flex-col justify-between gap-12 p-14 bg-brand-800 text-brand-50 md:flex hidden sticky top-0 left-0 z-10 max-h-screen">
                 <div className="flex items-center gap-3 font-semibold text-lg">
                     <Logo/>
@@ -56,7 +63,7 @@ function RegisterPage(){
                 
             </aside>
 
-            <main className="flex-1 min-w-80 px-6 py-5 flex justify-center items-center">
+            <main className="flex-1 min-w-80 px-6 py-10 sm:py-5 flex justify-center items-center">
                 <div className="w-full max-w-sm flex flex-col gap-7">
                     {submittingError && submittingError[0] !== 409 && <p className="text-sm text-red-700 font-semibold text-center bg-red-700/10 rounded-xl py-3">{submittingError[1]}</p>}
                     <header className="flex flex-col gap-2">
