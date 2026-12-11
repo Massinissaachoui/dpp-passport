@@ -38,7 +38,7 @@ function LoginPage(){
     return(
         <div className="min-h-screen flex flex-wrap bg-canvas">
             <header className="bg-transparent px-4 sm:hidden flex justify-center">
-                <Link to={"/"} className="flex items-center font-semibold text-base gap-3 px-2 pt-7">
+                <Link to={"/"} className="flex items-center font-semibold text-base gap-3 px-2 pt-4">
                     <Logo/>
                     <span>Passeport Batterie</span>
                 </Link>
@@ -61,7 +61,7 @@ function LoginPage(){
                 
             </aside>
 
-            <main className="flex-1 min-w-80 px-6 py-10 sm:py-14 flex justify-center items-center">
+            <main className="flex-1 min-w-80 px-6 py-5 sm:py-14 flex justify-center items-center">
                 <div className="w-full max-w-sm flex flex-col gap-7">
                     <header className="flex flex-col gap-2">
                         <h1 className="font-semibold text-2xl tracking-tight">Se connecter</h1>
