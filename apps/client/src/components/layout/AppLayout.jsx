@@ -79,11 +79,7 @@ function AppLayout(){
                                         : `${navBase} text-ink-muted font-medium hover:bg-canvas hover:text-brand-900`
                                 }
                             >
-                                <div className="flex flex-col gap-1 items-center">
-                                    {ICONS[item.icon]}
-                                    
-                                </div>
-                                
+                                {ICONS[item.icon]}
                             </NavLink>
                         )
                     })}
