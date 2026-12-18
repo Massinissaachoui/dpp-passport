@@ -515,7 +515,7 @@ describe(`PATCH ${BASE}/:id — modification`, () => {
 // ═══════════════════════════════════════════════════════════════
 //  Liste et interventions personnelles
 // ═══════════════════════════════════════════════════════════════
-/*
+
 describe(`GET ${BASE} — liste`, () => {
     let adminToken
 
@@ -523,11 +523,11 @@ describe(`GET ${BASE} — liste`, () => {
         ({ token: adminToken } = await loginAs('ADMIN'))
     })
 
-    it('N1 — renvoie une liste vide sans planter', async () => {
+    it('N1 — renvoie une liste vide sans planter', async () => { 
         const res = await request(app)
             .get(BASE)
             .set('Authorization', `Bearer ${adminToken}`)
-
+        console.log(`[DEBUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUG] ${JSON.stringify(res.body, null, 2)}`)
         expect(res.status).toBe(200)
         expect(res.body.data.total).toBe(0)
     })
@@ -583,4 +583,4 @@ describe(`GET ${BASE}/interventions — mes interventions`, () => {
 
         expect(res.status).toBe(403)
     })
-})*/
+})

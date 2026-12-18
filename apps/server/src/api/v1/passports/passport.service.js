@@ -117,8 +117,6 @@ export async function list(query){
     if(product) filtre.product = product;
     if(declarationUe) filtre.declarationUe = declarationUe;
 
-    console.log(`[DEBUG FILTRE UE_DEC] ${filtre.declarationUe}`)
-
    
     const [{passport, count}] = await Passport.aggregate([
             {
@@ -158,7 +156,7 @@ export async function list(query){
 
          ]);
 
-    const total = count[0].total ?? 0;
+    const total = count[0]?.total ?? 0;
     
     return {passport, page, limit, total}
 }

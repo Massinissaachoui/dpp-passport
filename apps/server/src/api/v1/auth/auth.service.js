@@ -59,9 +59,9 @@ const generateTokens = (user, rememberMe)=>{
         {expiresIn: rememberMe ? process.env.JWT_REFRESH_EXPIRES_IN : process.env.JWT_REFRESH_SHORT_EXPIRES_IN}
     );
 
-    const resfreshMaxAge = rememberMe ?  jwt.decode(refreshToken).exp * 1000 - Date.now() : undefined;
+    const refreshMaxAge = rememberMe ?  jwt.decode(refreshToken).exp * 1000 - Date.now() : undefined;
 
-    return {accessToken, refreshToken, resfreshMaxAge}
+    return {accessToken, refreshToken, refreshMaxAge}
 }
 
 //hasher le token stocké en bdd
