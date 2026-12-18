@@ -93,7 +93,6 @@ describe(`POST ${BASE}/register — inscription`, () => {
         const payload = registerPayload({ email: '  Marie.DUBOIS@DPP.CA  ' })
 
         const res = await request(app).post(`${BASE}/register`).send(payload)
-        console.log(`[DEBUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUG] ${JSON.stringify(res.body, null, 2)}`)
         expect(res.status).toBe(201)
 
         const inDb = await User.findOne({ email: 'marie.dubois@dpp.ca' })
@@ -177,7 +176,7 @@ describe(`POST ${BASE}/login — connexion`, () => {
 
     it("A6 — ajoute une durée de vie au cookie quand « se souvenir de moi » est actif", async () => {
         const { res } = await createAndLogin({ rememberMe: true })
-
+        console.log(`[DEBUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUG] ${refreshCookie(res)}`)
         expect(refreshCookie(res)).toMatch(/Max-Age=\d+/i)
     })
 

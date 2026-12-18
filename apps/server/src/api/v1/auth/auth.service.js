@@ -59,8 +59,7 @@ const generateTokens = (user, rememberMe)=>{
         {expiresIn: rememberMe ? process.env.JWT_REFRESH_EXPIRES_IN : process.env.JWT_REFRESH_SHORT_EXPIRES_IN}
     );
 
-    const refreshMaxAge = rememberMe ?  jwt.decode(refreshToken).exp * 1000 - Date.now() : undefined;
-
+    const refreshMaxAge = true ?  jwt.decode(refreshToken).exp * 1000 - Date.now() : undefined;
     return {accessToken, refreshToken, refreshMaxAge}
 }
 
@@ -91,7 +90,7 @@ export async function login({email, password},rememberMe, ip){
         throw new AppError('Identifiants invalides', 401);
     }
 
-    const {accessToken, refreshToken, resfreshMaxAge} = generateTokens(user, rememberMe);
+    const {accessToken, refreshToken, refreshMaxAge} = generateTokens(user, rememberMe);
 
     user.refreshTokenHash.push(hashToken(refreshToken));
 
@@ -101,7 +100,7 @@ export async function login({email, password},rememberMe, ip){
 
     logger.info(`Connexion réussie : ${user._id} — ${user.role} — ${ip}`);
 
-    return {user: userData ,accessToken, refreshToken, resfreshMaxAge}
+    return {user: userData ,accessToken, refreshToken, refreshMaxAge}
 }
 
 

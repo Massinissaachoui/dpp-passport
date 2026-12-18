@@ -11,6 +11,7 @@ export async function login(req, res, next){
         sameSite: process.env.NODE_ENV ==="production" ? 'none' : 'lax',
         path: "/api/v1/auth",
         ...(refreshMaxAge && {maxAge: refreshMaxAge})
+        
     })
     .json({
         status: "success", 
