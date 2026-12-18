@@ -12,7 +12,7 @@ export default function errorHandler(err, req, res, next){
     if(res.headersSent) return next(err);
 
     const error = normalize(err);
-    console.log('DEBUG →', error.name, '|', error.status, '|', error.statusCode, '|', error.constructor.name);
+    //console.log('DEBUG →', error.name, '|', error.status, '|', error.statusCode, '|', error.constructor.name);
 
     let status = error.status||500;
 

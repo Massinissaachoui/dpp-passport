@@ -49,7 +49,7 @@ export async function create(data, user){
 export async function update(id, data, user){
     const passport = await Passport.findById(id);
     if(!passport) throw new AppError("Passport introuvable",404);
-
+    if(passport.status === "Archived") throw new AppError("Un passeport archivé ne peut plus être modifié",409)
     
     
     deepMerge(data, passport);

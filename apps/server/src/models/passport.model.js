@@ -9,6 +9,7 @@ function requiredWhenPublished() {
     return this.status !== 'Draft'
 }
 
+
 /**
  * @param {string} message message d'erreur renvoyé à l'API
  */

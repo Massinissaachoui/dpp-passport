@@ -173,15 +173,9 @@ export const createPassportSchema = joi.object({
     productId: joi.string().hex().length(24).required()
                   .messages({ 'string.hex': 'La référence produit doit être un identifiant valide' }),
 
-    identification: identificationSchema,
-    traceability:   traceabilitySchema,
-    compliance:     complianceSchema,
-    environment:    environmentSchema,
-    substance:      substanceSchema,
-    documentation:  documentationSchema,
-
-    lifeCycle:   lifeCycleSchema,     // optionnelles : aucun champ requis à l'intérieur
-    performance: performanceSchema,
+    identification: identificationSchema.fork(['upi', 'gtin', 'operatorId', 'responsibleOperator'],
+                                                (champ) => champ.optional())
+    
 })
 
 
