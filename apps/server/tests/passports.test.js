@@ -527,7 +527,7 @@ describe(`GET ${BASE} — liste`, () => {
         const res = await request(app)
             .get(BASE)
             .set('Authorization', `Bearer ${adminToken}`)
-        console.log(`[DEBUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUG] ${JSON.stringify(res.body, null, 2)}`)
+        
         expect(res.status).toBe(200)
         expect(res.body.data.total).toBe(0)
     })

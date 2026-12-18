@@ -86,7 +86,7 @@ export const TEST_PASSWORD = 'MotDePasse123!'
 export const makeUser = async (overrides = {}) => ({
     firstName: 'Test',
     lastName: 'Utilisateur',
-    email: `user-${next()}@test.ca`,
+    email: `user-${next()}@dpp.ca`,
     passwordHash: await bcrypt.hash(TEST_PASSWORD, 12),
     role: 'CONSUMER',
     ...overrides,

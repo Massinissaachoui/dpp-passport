@@ -3,14 +3,14 @@ import * as authService from './auth.service.js';
 //avec express 5 l erreur est renvoyé au gestionnaire d erreur sans faire le next(err)
 export async function login(req, res, next){
     const {rememberMe, ...credentials} = req.body;
-    const {user, accessToken, refreshToken, resfreshMaxAge} = await authService.login(credentials, rememberMe, req.ip);
+    const {user, accessToken, refreshToken, refreshMaxAge} = await authService.login(credentials, rememberMe, req.ip);
     res.status(200)
     .cookie("refreshToken", refreshToken,{
         httpOnly: true,
         secure: process.env.NODE_ENV ==="production",
         sameSite: process.env.NODE_ENV ==="production" ? 'none' : 'lax',
         path: "/api/v1/auth",
-        ...(resfreshMaxAge && {maxAge: resfreshMaxAge})
+        ...(refreshMaxAge && {maxAge: refreshMaxAge})
     })
     .json({
         status: "success", 
@@ -27,14 +27,14 @@ export async function register(req, res, next){
 }
 
 export async function refresh(req, res, next){
-    const {user, accessToken, refreshToken, resfreshMaxAge} = await authService.refresh(req.cookies?.refreshToken, req.ip);
+    const {user, accessToken, refreshToken, refreshMaxAge} = await authService.refresh(req.cookies?.refreshToken, req.ip);
     res.status(200)
     .cookie("refreshToken", refreshToken,{
         httpOnly: true,
         secure: process.env.NODE_ENV ==="production",
         sameSite: process.env.NODE_ENV ==="production" ? 'none' : 'lax',
         path: "/api/v1/auth",
-        ...(resfreshMaxAge && {maxAge: resfreshMaxAge})
+        ...(refreshMaxAge && {maxAge: refreshMaxAge})
     })
     .json({
         status: "success",
