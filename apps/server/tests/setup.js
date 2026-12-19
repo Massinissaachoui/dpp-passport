@@ -5,11 +5,12 @@ import { MongoMemoryServer }  from "mongodb-memory-server"
 
 
 let mongoServer;
+const options = process.platform === 'win32'
+    ? { binary: { downloadDir: 'C:\\mongodb-binaries' } }
+    : undefined
 
 beforeAll(async()=>{
-    mongoServer = await MongoMemoryServer.create({
-        binary: { downloadDir: 'C:\\mongodb-binaries' },
-    });
+    mongoServer = await MongoMemoryServer.create(options);
 
     const uri = mongoServer.getUri();
 
