@@ -46,15 +46,15 @@ export async function register({email, password, firstName, lastName}){
 }
 
 //Géneration de token 
-const generateTokens = (user, rememberMe)=>{
+const generateTokens = (user, rememberMe, jti=crypto.randomUUID())=>{
     const accessToken = jwt.sign(
-        {sub: user._id.toString(), role: user.role}, 
+        {sub: user._id.toString(), role: user.role, jti: jti}, 
         process.env.JWT_SECRET, 
         {expiresIn: process.env.JWT_EXPIRES_IN}
     );
 
     const refreshToken = jwt.sign(
-        {sub: user._id.toString(), rememberMe: Boolean(rememberMe)}, 
+        {sub: user._id.toString(), rememberMe: Boolean(rememberMe), jti:jti}, 
         process.env.JWT_REFRESH_SECRET,  
         {expiresIn: rememberMe ? process.env.JWT_REFRESH_EXPIRES_IN : process.env.JWT_REFRESH_SHORT_EXPIRES_IN}
     );
