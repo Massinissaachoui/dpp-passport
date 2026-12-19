@@ -191,7 +191,7 @@ describe(`POST ${BASE}/login — connexion`, () => {
 /* =================================================================== *
  *  T — RAFRAÎCHISSEMENT
  * =================================================================== */
-/*
+
 describe(`POST ${BASE}/refresh — rafraîchissement`, () => {
     it("T1 — refuse une requête sans cookie (401)", async () => {
         const res = await request(app).post(`${BASE}/refresh`)
@@ -285,7 +285,7 @@ describe(`POST ${BASE}/refresh — rafraîchissement`, () => {
 /* =================================================================== *
  *  D — DÉCONNEXION
  * =================================================================== */
-/*
+
 describe(`POST ${BASE}/logout — déconnexion`, () => {
     it("D1 — refuse une requête sans jeton d'accès (401)", async () => {
         const res = await request(app).post(`${BASE}/logout`)
@@ -301,7 +301,7 @@ describe(`POST ${BASE}/logout — déconnexion`, () => {
             .set('Authorization', `Bearer ${accessTokenOf(connexion)}`)
             .set('Cookie', setCookies(connexion))
 
-        expect(res.status).toBe(200)
+        expect(res.status).toBe(204)
 
         const inDb = await User.findById(user._id).select('+refreshTokenHash')
         expect(inDb.refreshTokenHash).toHaveLength(0)
@@ -347,4 +347,3 @@ describe(`POST ${BASE}/logout — déconnexion`, () => {
         expect(res.status).toBe(200)
     })
 })
-*/
