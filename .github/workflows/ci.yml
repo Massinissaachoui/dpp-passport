@@ -28,7 +28,7 @@ jobs:
               run: npm test
     
     client:
-      runs-on : ubunto-latest
+      runs-on : ubuntu-latest
       defaults:
         run:
           working-directory: apps/client
