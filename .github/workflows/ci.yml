@@ -26,4 +26,21 @@ jobs:
             
             - name: Run tests
               run: npm test
+    
+    client:
+      runs-on : ubuntu-latest
+      defaults:
+        run:
+          working-directory: apps/client
+        
+      steps:
+        - name: Import working directory
+          uses: actions/checkout@v4
+        
+        - name: install dependencies
+          run: npm ci
+          
+        - name: Build client
+          run: npm run build
+
 
