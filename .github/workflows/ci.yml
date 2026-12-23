@@ -34,6 +34,9 @@ jobs:
           working-directory: apps/client
         
       steps:
+        - name: Import working directory
+          uses: actions/checkout@v4
+          
         - name: Build client
           run: npm run build
 
