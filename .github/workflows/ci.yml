@@ -26,4 +26,15 @@ jobs:
             
             - name: Run tests
               run: npm test
+    
+    client:
+      runs-on : ubunto-latest
+      defaults:
+        run:
+          working-directory: apps/client
+        
+      steps:
+        - name: Build client
+          run: npm build
+
 
