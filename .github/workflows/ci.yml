@@ -36,6 +36,9 @@ jobs:
       steps:
         - name: Import working directory
           uses: actions/checkout@v4
+        
+        - name: install dependencies
+          run: npm ci
           
         - name: Build client
           run: npm run build
