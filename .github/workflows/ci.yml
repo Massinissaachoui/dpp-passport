@@ -35,6 +35,6 @@ jobs:
         
       steps:
         - name: Build client
-          run: npm build
+          run: npm run build
 
 
